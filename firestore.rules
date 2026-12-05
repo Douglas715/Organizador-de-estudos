@@ -1,45 +1,59 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Helper: only authenticated owner can read/write their own docs
     function isOwner(userId) {
       return request.auth != null && request.auth.uid == userId;
     }
 
+    // Ownership is checked against the stored document and cannot be changed
+    // by an update. Creates must claim the authenticated user's own UID.
     match /compromissos/{id} {
-      allow read, write: if isOwner(resource.data.userId);
+      allow read, delete: if isOwner(resource.data.userId);
       allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+                    && request.resource.data.userId == resource.data.userId;
     }
 
     match /cadernos/{id} {
-      allow read, write: if isOwner(resource.data.userId);
+      allow read, delete: if isOwner(resource.data.userId);
       allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+                    && request.resource.data.userId == resource.data.userId;
     }
 
     match /pastas/{id} {
-      allow read, write: if isOwner(resource.data.userId);
+      allow read, delete: if isOwner(resource.data.userId);
       allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+                    && request.resource.data.userId == resource.data.userId;
     }
 
     match /paginas/{id} {
-      allow read, write: if isOwner(resource.data.userId);
+      allow read, delete: if isOwner(resource.data.userId);
       allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+                    && request.resource.data.userId == resource.data.userId;
     }
 
     match /tarefas/{id} {
-      allow read, write: if isOwner(resource.data.userId);
+      allow read, delete: if isOwner(resource.data.userId);
       allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+                    && request.resource.data.userId == resource.data.userId;
     }
 
     match /revisoes/{id} {
-      allow read, write: if isOwner(resource.data.userId);
+      allow read, delete: if isOwner(resource.data.userId);
       allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+                    && request.resource.data.userId == resource.data.userId;
     }
 
     match /baralhos/{id} {
-      allow read, write: if isOwner(resource.data.userId);
+      allow read, delete: if isOwner(resource.data.userId);
       allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId)
+                    && request.resource.data.userId == resource.data.userId;
     }
   }
 }
