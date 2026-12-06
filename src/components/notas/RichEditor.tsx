@@ -50,10 +50,13 @@ function ToolbarBtn({
 }) {
   return (
     <button
+      type="button"
       onMouseDown={e => { e.preventDefault(); onClick() }}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() } }}
       title={title}
+      aria-label={title}
       className={clsx(
-        'w-7 h-7 flex items-center justify-center rounded-lg text-sm transition-colors',
+        'h-8 w-8 flex items-center justify-center rounded-lg text-sm transition-colors',
         active
           ? 'bg-brand-100 text-brand-700'
           : 'text-surface-500 hover:bg-surface-100 hover:text-surface-800'
@@ -65,7 +68,7 @@ function ToolbarBtn({
 }
 
 function Divider() {
-  return <div className="w-px h-5 bg-surface-200 mx-0.5" />
+  return <div aria-hidden="true" className="mx-1 h-5 w-px bg-surface-200" />
 }
 
 export default function RichEditor({ content, onChange, placeholder }: EditorProps) {
@@ -165,7 +168,7 @@ export default function RichEditor({ content, onChange, placeholder }: EditorPro
   return (
     <div className="flex flex-col h-full">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-0.5 px-4 py-2 border-b border-surface-100 bg-surface-50/80">
+      <div className="flex flex-wrap items-center gap-1 border-b border-surface-200 bg-surface-50 px-4 py-2.5">
         <select
           value={e.getAttributes('textStyle').fontSize || ''}
           onChange={ev => {
@@ -174,7 +177,8 @@ export default function RichEditor({ content, onChange, placeholder }: EditorPro
             else e.chain().focus().setFontSize(val).run()
           }}
           title="Tamanho da fonte"
-          className="text-xs border border-surface-200 rounded-lg px-1.5 py-1 bg-white text-surface-600 outline-none hover:border-surface-300 cursor-pointer"
+          aria-label="Tamanho da fonte"
+          className="h-8 min-w-[82px] cursor-pointer rounded-lg border border-surface-200 bg-white px-2 text-xs font-medium text-surface-700 outline-none transition-colors hover:border-brand-300"
         >
           <option value="">Padrão</option>
           {TAMANHOS_FONTE.map(t => (
@@ -266,7 +270,7 @@ export default function RichEditor({ content, onChange, placeholder }: EditorPro
       </div>
 
       {/* Editor area — também aceita colar (Ctrl+V) ou arrastar imagens direto */}
-      <div className="flex-1 overflow-y-auto px-8 py-6">
+      <div className="flex-1 overflow-y-auto px-5 py-6 md:px-8">
         <EditorContent editor={editor} className="h-full" />
       </div>
     </div>
