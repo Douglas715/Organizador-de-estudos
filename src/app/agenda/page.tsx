@@ -75,11 +75,11 @@ export default function AgendaPage() {
 
   return (
     <AuthGuard>
-      <div className="p-8 max-w-3xl mx-auto">
+      <div className="mx-auto w-full max-w-3xl p-5 md:p-8">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col gap-4 mb-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-surface-900 font-display capitalize">{dateLabel}</h1>
+            <h1 className="text-xl font-bold text-surface-900 font-display md:text-2xl capitalize">{dateLabel}</h1>
             <p className="text-surface-400 text-sm mt-0.5">{compromissos.length} compromisso{compromissos.length !== 1 ? 's' : ''}</p>
           </div>
           <div className="flex items-center gap-2">
