@@ -303,16 +303,16 @@ export default function NotasPage() {
 
   return (
     <AuthGuard>
-      <div className="flex h-screen overflow-hidden">
+      <div className="relative flex h-[calc(100dvh-5rem)] overflow-hidden md:h-screen">
 
         <div
           className={clsx(
-            'flex flex-shrink-0 overflow-hidden transition-all duration-200 ease-in-out',
-            painelAberto ? 'w-[416px]' : 'w-0'
+            'flex flex-shrink-0 overflow-hidden transition-all duration-200 ease-in-out max-md:absolute max-md:inset-y-0 max-md:left-0 max-md:z-30 max-md:max-w-[calc(100vw-2rem)] max-md:bg-white max-md:shadow-xl',
+            painelAberto ? 'w-[448px]' : 'w-0'
           )}
         >
           {/* Sidebar cadernos + pastas */}
-          <aside className="w-56 border-r border-surface-200 bg-white flex flex-col flex-shrink-0">
+          <aside className="flex w-64 flex-shrink-0 flex-col border-r border-surface-200 bg-white">
             <div className="flex items-center justify-between px-4 py-3 border-b border-surface-100">
               <span className="text-xs font-semibold text-surface-400 uppercase tracking-wider">Cadernos</span>
               <div className="flex items-center gap-1">
@@ -398,7 +398,7 @@ export default function NotasPage() {
           </aside>
 
           {/* Sidebar páginas */}
-          <aside className="w-[160px] border-r border-surface-200 bg-surface-50/50 flex flex-col flex-shrink-0">
+          <aside className="flex w-48 flex-shrink-0 flex-col border-r border-surface-200 bg-surface-50">
             {cadernoAtivo ? (
               <>
                 <div className="flex items-center justify-between px-4 py-3 border-b border-surface-100">
@@ -424,8 +424,8 @@ export default function NotasPage() {
                       className={clsx(
                         'w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs transition-all group',
                         paginaAtiva?.id === p.id
-                          ? 'bg-white text-surface-900 font-medium shadow-sm border border-surface-200'
-                          : 'text-surface-500 hover:bg-surface-100'
+                          ? 'bg-brand-100 text-brand-800 font-semibold'
+                          : 'text-surface-600 hover:bg-white hover:text-surface-900'
                       )}
                     >
                       <FileText className="w-3 h-3 flex-shrink-0" />
