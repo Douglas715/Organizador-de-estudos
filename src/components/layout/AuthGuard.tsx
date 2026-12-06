@@ -32,7 +32,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen">
       <Sidebar />
-      <main className="min-h-screen min-w-0 flex-1 pb-20 md:ml-[240px] md:pb-0">
+      <main className="min-h-screen min-w-0 flex-1 pb-20 md:ml-[232px] md:pb-0">
         {children}
       </main>
     </div>
