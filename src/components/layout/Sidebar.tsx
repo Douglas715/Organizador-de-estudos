@@ -9,7 +9,7 @@ import { clsx } from 'clsx'
 
 const links = [
   { href: '/agenda', label: 'Agenda', icon: Calendar },
-  { href: '/notas', label: 'Notas', icon: FileText },
+  { href: '/notas', label: 'Anotações', icon: FileText },
   { href: '/tarefas', label: 'Tarefas', icon: CheckSquare },
   { href: '/revisoes', label: 'Revisões', icon: RefreshCw },
 ]
@@ -18,7 +18,7 @@ export default function Sidebar() {
   const pathname = usePathname()
   const { user, signOut } = useAuth()
 
-  const navLink = ({ href, label, icon: Icon }: typeof links[number], mobile = false) => {
+  const renderLink = ({ href, label, icon: Icon }: typeof links[number], mobile = false) => {
     const active = pathname.startsWith(href)
     return (
       <Link
@@ -26,58 +26,84 @@ export default function Sidebar() {
         href={href}
         aria-current={active ? 'page' : undefined}
         className={clsx(
-          'flex items-center gap-3 rounded-xl text-sm font-medium transition-colors',
-          mobile ? 'flex-1 flex-col justify-center gap-1 px-2 py-2 text-[11px]' : 'px-3 py-2.5',
+          'group relative flex items-center font-medium transition-colors duration-150',
+          mobile
+            ? 'min-w-0 flex-1 flex-col justify-center gap-1 rounded-xl px-1 py-1.5 text-[11px]'
+            : 'gap-3 rounded-xl px-3 py-2.5 text-sm',
           active
-            ? 'bg-brand-50 text-brand-700 border border-brand-100'
-            : 'text-surface-600 hover:bg-surface-50 hover:text-surface-900'
+            ? mobile
+              ? 'text-brand-700'
+              : 'bg-white/10 text-white before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-r-full before:bg-brand-300'
+            : mobile
+              ? 'text-surface-500 hover:bg-surface-50 hover:text-surface-900'
+              : 'text-white/65 hover:bg-white/5 hover:text-white'
         )}
       >
-        <Icon className={clsx(mobile ? 'h-5 w-5' : 'h-4 w-4', active ? 'text-brand-600' : 'text-surface-400')} />
-        <span>{label}</span>
+        {mobile ? (
+          <span className={clsx(
+            'flex h-8 w-10 items-center justify-center rounded-xl transition-colors',
+            active ? 'bg-brand-100 text-brand-700' : 'text-surface-400 group-hover:text-surface-700'
+          )}>
+            <Icon className="h-[18px] w-[18px]" strokeWidth={active ? 2.25 : 1.8} />
+          </span>
+        ) : (
+          <Icon className={clsx('h-[18px] w-[18px] shrink-0', active ? 'text-brand-300' : 'text-white/55 group-hover:text-white')} strokeWidth={1.8} />
+        )}
+        <span className="truncate">{label}</span>
       </Link>
     )
   }
 
   return (
     <>
-      <aside className="fixed left-0 top-0 z-40 hidden h-full w-[240px] flex-col border-r border-surface-200 bg-white md:flex">
-        <div className="flex h-16 items-center gap-3 border-b border-surface-100 px-5">
-          <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-brand-600">
-            <BookOpen className="h-4 w-4 text-white" />
+      <aside className="fixed left-0 top-0 z-40 hidden h-full w-[232px] flex-col bg-[#17241f] text-white md:flex">
+        <div className="flex h-[76px] items-center gap-3 border-b border-white/[0.08] px-5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-600 shadow-sm shadow-black/10">
+            <BookOpen className="h-[19px] w-[19px] text-white" strokeWidth={1.9} />
           </div>
-          <span className="font-display text-lg font-bold text-surface-900">StudyFlow</span>
+          <div className="min-w-0">
+            <span className="block font-semibold tracking-tight text-white">StudyFlow</span>
+            <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.14em] text-white/45">Seu espaço de estudo</span>
+          </div>
         </div>
 
-        <nav aria-label="Navegação principal" className="flex-1 space-y-1 px-3 py-4">
-          {links.map(link => navLink(link))}
-        </nav>
+        <div className="px-4 pt-7">
+          <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">Organização</p>
+          <nav aria-label="Navegação principal" className="space-y-1">
+            {links.map(link => renderLink(link))}
+          </nav>
+        </div>
 
-        <div className="border-t border-surface-100 p-4">
-          <div className="mb-3 flex items-center gap-3">
-            {user?.photoURL && (
-              <Image src={user.photoURL} alt="" width={32} height={32} className="rounded-full" />
+        <div className="mt-auto border-t border-white/[0.08] p-4">
+          <div className="flex items-center gap-3">
+            {user?.photoURL ? (
+              <Image src={user.photoURL} alt="" width={36} height={36} className="h-9 w-9 rounded-full ring-1 ring-white/15" />
+            ) : (
+              <div aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-white/80">
+                {user?.displayName?.slice(0, 1) || 'E'}
+              </div>
             )}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-surface-900">{user?.displayName?.split(' ')[0]}</p>
-              <p className="truncate text-xs text-surface-400">{user?.email}</p>
+              <p className="truncate text-[13px] font-medium text-white/90">{user?.displayName?.split(' ')[0] || 'Estudante'}</p>
+              <p className="truncate text-[11px] text-white/45">{user?.email}</p>
             </div>
+            <button
+              onClick={signOut}
+              aria-label="Sair da conta"
+              title="Sair"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/45 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
           </div>
-          <button
-            onClick={signOut}
-            className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs text-surface-500 transition-colors hover:bg-red-50 hover:text-red-500"
-          >
-            <LogOut className="h-3.5 w-3.5" />
-            Sair
-          </button>
         </div>
       </aside>
 
       <nav
         aria-label="Navegação principal"
-        className="fixed inset-x-0 bottom-0 z-40 flex border-t border-surface-200 bg-white/95 px-2 pb-[env(safe-area-inset-bottom)] pt-1 shadow-[0_-4px_16px_rgba(19,21,42,0.06)] backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex items-stretch gap-1 border-t border-surface-200 bg-white/95 px-2 pb-[env(safe-area-inset-bottom)] pt-1 shadow-[0_-6px_22px_rgba(28,41,35,0.06)] backdrop-blur md:hidden"
       >
-        {links.map(link => navLink(link, true))}
+        {links.map(link => renderLink(link, true))}
       </nav>
     </>
   )

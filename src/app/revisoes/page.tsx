@@ -148,10 +148,10 @@ export default function RevisoesPage() {
   if (!baralhoAtivo) {
     return (
       <AuthGuard>
-        <div className="p-8 max-w-4xl mx-auto">
-          <div className="flex items-center justify-between mb-6">
+        <div className="mx-auto w-full max-w-4xl p-5 md:p-8">
+          <div className="flex flex-col gap-4 mb-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-surface-900 font-display">Revisões</h1>
+              <h1 className="text-xl font-bold text-surface-900 font-display md:text-2xl">Revisões</h1>
               <p className="text-surface-400 text-sm mt-0.5">Organize seus flashcards em baralhos, no estilo Anki</p>
             </div>
             <button onClick={abrirNovoBaralho} className="btn-primary flex items-center gap-2">
@@ -168,7 +168,7 @@ export default function RevisoesPage() {
               <button onClick={abrirNovoBaralho} className="btn-primary mt-5">Criar meu primeiro baralho</button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 md:gap-4">
               {baralhos.map(b => {
                 const { total, hoje } = contagemPorBaralho(b.id)
                 return (
@@ -240,7 +240,7 @@ export default function RevisoesPage() {
 
   return (
     <AuthGuard>
-      <div className="p-8 max-w-4xl mx-auto">
+      <div className="mx-auto w-full max-w-4xl p-5 md:p-8">
         <button
           onClick={() => setBaralhoAtivo(null)}
           className="flex items-center gap-1.5 text-sm text-surface-400 hover:text-surface-700 mb-4 transition-colors"
@@ -249,13 +249,13 @@ export default function RevisoesPage() {
           Todos os baralhos
         </button>
 
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col gap-4 mb-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style={{ backgroundColor: `${baralhoAtivo.cor}20` }}>
               {baralhoAtivo.emoji}
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-surface-900 font-display">{baralhoAtivo.nome}</h1>
+              <h1 className="text-xl font-bold text-surface-900 font-display md:text-2xl">{baralhoAtivo.nome}</h1>
               <p className="text-surface-400 text-sm mt-0.5">Repetição espaçada estilo Anki (SM-2)</p>
             </div>
           </div>
@@ -281,7 +281,7 @@ export default function RevisoesPage() {
           <StatCard label="Total" value={listaBase.length} icon={<RefreshCw className="w-4 h-4" />} color="text-emerald-600" bg="bg-emerald-50" />
         </div>
 
-        <div className="flex gap-2 mb-6">
+        <div className="flex flex-wrap gap-2 mb-6">
           {([
             { key: 'hoje',      label: `Hoje (${paraHoje.length})`      },
             { key: 'atrasadas', label: `Atrasadas (${atrasadas.length})` },
